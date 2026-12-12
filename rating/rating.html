@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レート計算</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../constlist/style.css"><link rel="stylesheet" href="../menu.css"><link rel="stylesheet" href="rating.css"></head><body>
+<header><h1>maimai <span>レート計算</span></h1><p>maimai NET のスコアから、レートと対象曲を計算します。</p></header>
+
+<div class="controls">
+  <div class="bar"><span class="label">状態</span><span id="status">maimai NET から取り込むと、ここに結果が表示されます</span></div>
+  <div class="bar"><span class="label">新曲枠</span><span id="newvers"></span><small class="hint">（最新と1つ前のバージョンに追加された譜面。全難易度の合計がRATINGです）</small></div>
+</div>
+
+<details class="controls" id="howto" open>
+  <summary><b>取り込みの方法</b></summary>
+  <ol>
+    <li>下の「コードをコピー」を<b>押す</b>だけで、コードがコピーされます。</li>
+    <li>ブラウザで新しいブックマークを作り、名前を付けて、<b>URL欄にコピーしたコードを貼り付けて</b>保存します。</li>
+    <li>maimai NET（maimaidx.jp）にログインして、そのブックマークを押します。</li>
+    <li>数秒で、このページが開いてレートが計算されます。ファイルは作りません。</li>
+  </ol>
+  <div class="bar"><button class="btn copybtn" id="copy" type="button">コードをコピー</button><span id="copyNote" class="hint"></span></div>
+  <details id="codeDetails"><summary class="hint">コードを表示する（自動でコピーできないとき）</summary>
+    <textarea id="codebox" readonly rows="4" spellcheck="false" aria-label="ブックマークに貼り付けるコード"></textarea>
+    <p class="hint">この欄をタップすると、全部を選択してコピーします。</p></details>
+  <p class="hint">パスワードなどは扱いません。maimai NET で表示されるあなたのスコアと、プレイヤー名・アイコンなどを、このページに渡します。</p>
+</details>
+
+<div id="result" hidden>
+  <div id="viewing" class="notice" hidden></div>
+  <div class="total"><div><small>RATING</small><b id="total">-</b></div><div><small>新曲枠 (15)</small><b id="sumNew">-</b></div><div><small>旧曲枠 (35)</small><b id="sumOld">-</b></div></div>
+
+  <div class="controls settings">
+    <div class="bar"><span class="label">表示</span>
+      <button class="btn" type="button" data-mode="both">ジャケット+曲名</button>
+      <button class="btn" type="button" data-mode="jacket">ジャケット</button>
+      <button class="btn" type="button" data-mode="title">曲名</button></div>
+    <div class="bar" id="candBar"><span class="label">候補曲</span>
+      <label class="check"><input type="checkbox" id="showCands"> 候補曲も出す</label>
+      <span class="candopts">
+        <button class="btn" type="button" data-cmode="near">惜しい順</button>
+        <button class="btn" type="button" data-cmode="random">ランダム</button>
+        <select id="candCount" aria-label="候補曲の数"><option value="5">5曲</option><option value="10">10曲</option><option value="15">15曲</option><option value="20">20曲</option></select>
+        <label class="check"><input type="checkbox" id="unplayed"> 未プレイの譜面も含める</label>
+        <button class="btn" type="button" id="reroll">入れ替え</button>
+      </span></div>
+    <div class="bar"><span class="label">画像</span>
+      <input id="pname" type="text" placeholder="プレイヤー名（画像に表示）" maxlength="24" aria-label="プレイヤー名">
+      <button class="btn" type="button" id="makeImg">画像で出力</button>
+      <button class="btn" type="button" id="save">この結果を保存</button>
+      <span id="imgNote" class="hint"></span><span id="saveNote" class="hint"></span></div>
+  </div>
+
+  <h2 class="head">新曲枠</h2><div id="listNew" class="twrap"></div>
+  <div class="cand" data-cand><h3 class="sub">新曲候補枠</h3><div id="candNew" class="twrap"></div></div>
+  <h2 class="head">旧曲枠</h2><div id="listOld" class="twrap"></div>
+  <div class="cand" data-cand><h3 class="sub">旧曲候補枠</h3><div id="candOld" class="twrap"></div></div>
+  <div id="missing" class="rlist" hidden></div>
+</div>
+
+<h2 class="head">保存した記録</h2>
+<div id="history" class="twrap"></div>
+
+<dialog id="errdlg" aria-labelledby="errttl"></dialog>
+<dialog id="imgdlg">
+  <h2>画像を出力しました</h2>
+  <img id="imgPreview" alt="出力した画像">
+  <p class="hint">スマホでは、画像を長押しして保存もできます。</p>
+  <div class="bar"><a class="btn" id="imgDownload" href="#" download="maimai-rating.png">画像を保存</a><button class="btn" id="imgClose" type="button">閉じる</button></div>
+</dialog>
+
+<script src="../menu.js"></script><script src="rating-import.js"></script><script src="rating-image.js"></script><script src="rating.js"></script></body></html>
