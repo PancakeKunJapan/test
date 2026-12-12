@@ -1,0 +1,17 @@
+/* 全ページ共通のハンバーガーメニュー */
+#navbtn{position:fixed;top:14px;right:14px;z-index:1000;width:46px;height:46px;border:1px solid #ffffff1f;border-radius:14px;background:#151927e6;backdrop-filter:blur(8px);cursor:pointer;
+  display:grid;place-content:center;gap:5px;box-shadow:0 8px 24px #0009;transition:.2s}
+#navbtn:hover{background:#242940}
+#navbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#navbtn i{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:.25s}
+#navbtn[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#navbtn[aria-expanded=true] i:nth-child(2){opacity:0}
+#navbtn[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#navmenu{position:fixed;top:68px;right:14px;z-index:1000;min-width:220px;padding:8px;border:1px solid #ffffff1f;border-radius:16px;background:#10131ef2;backdrop-filter:blur(12px);box-shadow:0 20px 50px #000c;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:.18s}
+#navmenu.open{opacity:1;visibility:visible;transform:none}
+#navmenu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:#e8eaf2;text-decoration:none;font:700 .95rem 'Noto Sans JP',system-ui,sans-serif}
+#navmenu a small{display:block;color:#8d93aa;font-weight:400;font-size:.72rem}
+#navmenu a:hover{background:#ffffff12}
+#navmenu a[aria-current=page]{background:#4cc9f01f;color:#4cc9f0}
+@media(prefers-reduced-motion:reduce){#navbtn i,#navmenu{transition:none}}
